@@ -153,15 +153,59 @@ flowchart LR
 EduCalc-AI_Final/
 ├─ 01_STM32F7/
 │  └─ HandExprJudge/
-│     ├─ .ai/                         STM32CubeMX / X-CUBE-AI 生成的辅助配置目录
+│     ├─ .ai/                         STM32CubeMX / X-CUBE-AI 辅助配置与分析缓存
+│     │  ├─ network_trained_lstm...   Cube.AI 生成/分析过程中的网络辅助文件
+│     │  └─ ...                       工具自动生成文件，一般不手动修改
 │     ├─ Core/
 │     │  ├─ Inc/                      应用层头文件、HAL 配置和模块接口
+│     │  │  ├─ app_config.h           系统参数集中配置：最大字符数、缓冲区、置信度阈值
+│     │  │  ├─ app_controller.h       应用状态机接口：初始化、UART 回调、帧处理
+│     │  │  ├─ image_segment.h        图像预处理与字符分割接口
+│     │  │  ├─ ai_infer.h             STM32Cube.AI 推理封装接口和标签表声明
+│     │  │  ├─ expr_judge.h           表达式解析、计算和判题接口
+│     │  │  ├─ main.h                 CubeMX 生成的主工程头文件
+│     │  │  ├─ usart.h                USART1 串口外设接口
+│     │  │  ├─ crc.h                  CRC 外设接口，Cube.AI runtime 依赖
+│     │  │  ├─ gpio.h                 GPIO 外设接口
+│     │  │  ├─ stm32f7xx_it.h         中断服务接口
+│     │  │  └─ stm32f7xx_hal_conf.h   STM32 HAL 配置文件
 │     │  └─ Src/                      STM32 应用层源码、外设初始化和业务逻辑
+│     │     ├─ main.c                 固件入口：HAL 初始化、主循环、UART 接收启动
+│     │     ├─ app_controller.c       核心状态机：串口协议、识别调度、低置信度/答案重写
+│     │     ├─ image_segment.c        输入模式判断、归一化、列投影分割、裁剪补齐 28x28
+│     │     ├─ ai_infer.c             Cube.AI 初始化、ai_network_run、argmax 和 confidence
+│     │     ├─ expr_judge.c           解析 A op B = C，板端四则运算与判题
+│     │     ├─ usart.c                USART1 初始化，用于 PC 与 STM32F7 通信
+│     │     ├─ crc.c                  CRC 外设初始化
+│     │     ├─ gpio.c                 GPIO 初始化
+│     │     ├─ stm32f7xx_it.c         中断服务与异常处理
+│     │     ├─ stm32f7xx_hal_msp.c    HAL MSP 底层外设支持
+│     │     └─ system_stm32f7xx.c     STM32F7 系统启动与时钟底层支持
 │     ├─ Drivers/                     STM32 HAL / CMSIS 驱动
+│     │  ├─ CMSIS/                    Cortex-M / CMSIS DSP / CMSIS NN 等通用组件
+│     │  └─ STM32F7xx_HAL_Driver/     STM32F7 HAL 驱动源码和头文件
 │     ├─ MDK-ARM/                     Keil MDK 工程、编译输出和下载配置
+│     │  ├─ HandExprJudge.uvprojx     Keil 工程文件，打开工程主要使用它
+│     │  ├─ HandExprJudge.uvoptx      Keil 工程用户选项
+│     │  ├─ startup_stm32f767xx.s     STM32F767 启动汇编文件
+│     │  ├─ RTE/                      Keil Run-Time Environment 配置
+│     │  └─ HandExprJudge/            Keil 编译输出目录，包含 axf/hex/map/o 等中间产物
 │     ├─ Middlewares/                 STM32Cube.AI runtime 等中间件
+│     │  └─ ST/
+│     │     └─ AI/
+│     │        ├─ Inc/                Cube.AI runtime 头文件，例如 ai_platform.h
+│     │        └─ Lib/                Cube.AI runtime 库文件
 │     ├─ X-CUBE-AI/
-│     │  └─ App/                      Cube.AI 生成的网络结构、权重和报告
+│     │  ├─ App/                      Cube.AI 生成的网络结构、权重和报告
+│     │  │  ├─ network.c              Cube.AI 生成的神经网络结构与运行接口
+│     │  │  ├─ network.h              网络 public API、输入输出尺寸等声明
+│     │  │  ├─ network_config.h       网络配置宏
+│     │  │  ├─ network_data.c         模型权重数据入口
+│     │  │  ├─ network_data.h         权重数据声明
+│     │  │  ├─ network_data_params.c  模型权重、activation 和参数配置，体积较大
+│     │  │  ├─ network_data_params.h  参数配置头文件
+│     │  │  └─ network_generate_report.txt Cube.AI 代码生成报告
+│     │  └─ LICENSE.txt               X-CUBE-AI 相关许可文件
 │     ├─ .mxproject                   STM32CubeMX 工程元信息
 │     └─ HandExprJudge.ioc            STM32CubeMX 工程配置文件
 │
