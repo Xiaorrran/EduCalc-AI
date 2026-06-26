@@ -68,8 +68,13 @@ PC 端会把 STM32F7 返回的真实分割框、识别标签、置信度和判�
 
 ```text
 input mode: header image 141x24, segmenting on board.
-box[0]: x=1..8 y=5..19 size=8x15
-box[1]: x=23..41 y=1..20 size=19x20
+box[0]: x=1..3 y=7..24 size=3x18
+box[1]: x=18..26 y=7..18 size=9x12
+box[2]: x=43..52 y=9..17 size=10x9
+box[3]: x=65..76 y=3..24 size=12x22
+box[4]: x=91..101 y=12..17 size=11x6
+box[5]: x=107..118 y=1..24 size=12x24
+box[6]: x=132..140 y=3..19 size=9x17
 segmented chars: 7
 char[0]: label=5 confidence=0.976
 char[1]: label=* confidence=1.000
