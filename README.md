@@ -150,7 +150,7 @@ flowchart LR
 当前最终交付目录为 `EduCalc-AI_Final/`。实际顶层结构如下：
 
 ```text
-EduCalc-AI_Final/
+EduCalc-AI/
 ├─ 01_STM32F7/
 │  └─ HandExprJudge/
 │     ├─ .ai/                         STM32CubeMX / X-CUBE-AI 辅助配置与分析缓存
@@ -256,14 +256,8 @@ EduCalc-AI_Final/
 │     ├─ *_preview.pgm                payload 预览图
 │     └─ *_visualized.png             带框选、置信度和判题结果的可视化图片
 │
-└─ README.md                          项目总说明，适合 GitHub 首页和交付说明
+└─ README.md                          项目总说明
 ```
-
-说明：
-
-- `__pycache__/` 是 Python 运行缓存，不影响项目复现，可在打包时删除。
-- `MDK-ARM/` 中可能包含 Keil 编译生成的中间文件和 `.axf/.hex` 输出，便于老师直接查看或重新下载。
-- 原始大规模训练数据集未放入最终目录，避免交付包体积过大；训练脚本、标签、模型和报告均已保留。
 
 ---
 
@@ -275,7 +269,7 @@ Keil 工程入口：
 01_STM32F7/HandExprJudge/MDK-ARM/HandExprJudge.uvprojx
 ```
 
-STM32 端代码已经从单个 `main.c` 拆分为多个模块。`main.c` 只负责启动和调度，真正的串口协议、图像分割、AI 推理和表达式判题分别放在独立模块中。
+`main.c` 只负责启动和调度，真正的串口协议、图像分割、AI 推理和表达式判题分别放在独立模块中。
 
 ### Core/Src 源文件
 
@@ -596,14 +590,7 @@ pip install -r .\02_Preprocessing_UARTPayload\requirements.txt
 pip install -r .\03_Neural_Network\requirements_15class.txt
 ```
 
-如果出现 `No module named serial.tools`，通常是装错了 `serial` 包，可执行：
-
-```powershell
-pip uninstall -y serial
-pip install pyserial
-```
-
-### 3. 一条命令演示
+### 3. 命令演示
 
 先关闭 XCOM 等可能占用 COM 口的软件：
 
