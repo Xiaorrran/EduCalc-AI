@@ -1,0 +1,28 @@
+# Keil build output and user files
+**/MDK-ARM/*/
+!**/MDK-ARM/HandExprJudge.uvprojx
+!**/MDK-ARM/HandExprJudge.uvoptx
+!**/MDK-ARM/startup_stm32f767xx.s
+**/MDK-ARM/*.uvguix.*
+**/MDK-ARM/*.axf
+**/MDK-ARM/*.hex
+**/MDK-ARM/*.map
+**/MDK-ARM/*.lst
+**/MDK-ARM/*.o
+**/MDK-ARM/*.d
+**/MDK-ARM/*.crf
+**/MDK-ARM/*.htm
+**/MDK-ARM/*.lnp
+
+# CMSIS examples/tests not used by this project
+**/Drivers/CMSIS/NN/NN_Lib_Tests/
+**/Drivers/CMSIS/DSP/Examples/
+**/Drivers/CMSIS/DSP/Testing/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Temporary files
+*.bak
+*.tmp
