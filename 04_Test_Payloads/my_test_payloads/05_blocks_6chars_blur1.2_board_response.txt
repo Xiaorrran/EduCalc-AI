@@ -1,0 +1,36 @@
+Sending 18820 bytes to COM9 at 9600 baud.
+----- board response -----
+
+
+You Have Received 4704 Numbers
+
+input mode: fixed 28x28 blocks, chars=6
+
+segmented chars: 6
+
+char[0]: label=8 confidence=0.998
+
+char[1]: label=* confidence=1.000
+
+char[2]: label=1 confidence=0.691
+
+char[3]: label== confidence=1.000
+
+char[4]: label=6 confidence=0.998
+
+char[5]: label=4 confidence=1.000
+
+recognized expression: 8*1=64
+
+low confidence detected.
+
+char[2]=1 confidence=0.691: not clear, please rewrite.
+
+command 0: rewrite unclear char
+
+command 1: rewrite whole expression
+
+command 2: reset for next expression
+
+
+----- end -----

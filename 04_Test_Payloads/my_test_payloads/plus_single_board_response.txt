@@ -1,0 +1,18 @@
+Sending 3135 bytes to COM9 at 9600 baud.
+----- board response -----
+
+
+You Have Received 784 Numbers
+
+input mode: fixed 28x28 blocks, chars=1
+
+segmented chars: 1
+
+char[0]: label=+ confidence=1.000
+
+recognized expression: +
+
+judge: ONLY_RECOGNIZED_NO_EXPRESSION
+
+
+----- end -----
